@@ -1,0 +1,70 @@
+name: Proofline async coverage benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      sdk_repository:
+        description: Public SDK repository to check out
+        default: prooflinedev/sdk-python
+        type: string
+        required: true
+      sdk_ref:
+        description: SDK commit SHA or comparison ref
+        default: 6790a99d5bc18fd86fb7388af1134d4bfa7fe01c
+        type: string
+        required: true
+      suite:
+        description: Benchmark matrix
+        default: full
+        type: choice
+        options:
+          - full
+          - quick
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ['3.11', '3.12', '3.13', '3.14']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      MPLBACKEND: Agg
+    steps:
+      - name: Check out the benchmark repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check out the SDK independently
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ${{ inputs.sdk_repository }}
+          ref: ${{ inputs.sdk_ref }}
+          path: sdk-python
+          persist-credentials: false
+      - name: Install Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Install benchmark dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run local-only benchmark
+        env:
+          BENCHMARK_SUITE: ${{ inputs.suite }}
+        shell: pwsh
+        run: python -B benchmark.py --sdk sdk-python --suite $env:BENCHMARK_SUITE --output benchmark-output
+      - name: Save measurements
+        if: success() || failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: benchmark-${{ matrix.os }}-py${{ matrix.python }}
+          path: benchmark-output/
+          if-no-files-found: warn

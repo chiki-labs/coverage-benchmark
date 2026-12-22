@@ -120,11 +120,34 @@ The task was ready before serialization started. It could not execute until the 
 | --- | --- | --- |
 | Primary and corrected phase runs | Windows 11 build 26300, x86-64, Intel Core i7-8750H nominal 2.20 GHz, 6 cores and 12 logical CPUs, 16,977,694,720 bytes RAM, CPython 3.13.12 | Full matrix with both event loops. Corrected phase observations from a separate 22-configuration session. |
 | Python compatibility run | Same Windows host, CPython 3.11.16 | Six configurations at 10 KiB, 1 MiB and 10 MiB, with both event loops. Five warm-ups and 30 measured trials per configuration. Both deterministic checks reproduced. At 10 MiB, median in-path JSON serialization was 46.47 ms for asyncio and 46.54 ms for Trio. |
-| Standalone GitHub Actions | Ubuntu, Windows and macOS with Python 3.11, 3.12, 3.13 and 3.14 | Workflow syntax and 12 matrix entries validated locally. These hosted jobs have not been run. |
+| GitHub Actions | Ubuntu, Windows and macOS with Python 3.11, 3.12, 3.13 and 3.14 | All 12 hosted jobs completed successfully. See the cross-platform baseline table. |
 
 The principal dependencies were HTTPX2 2.18.1, HTTPCore2 2.18.1, AnyIO 4.16.0, Trio 0.35.0, attrs 26.1.0 and Pydantic 2.14.4. The analysis used psutil 7.2.2, Matplotlib 3.11.2 and NumPy 2.5.5. The Python 3.11 run used NumPy 2.3.5. Exact environments, ordered configurations, raw observations and summaries are in [results.json](results.json). [results.csv](results.csv) contains all 10,200 primary rows, including the corrected phase rows. The 210 supplemental Python 3.11 rows and the superseded phase rows are in the JSON under separate keys.
 
 The runner checked all 1,154 SDK files against Git at the recorded SHA, allowing CRLF normalization. No SDK file differed. The deterministic order demonstrates the architectural scheduling restriction in the tested code path. The magnitude of the delay remains dependent on runtime, CPU, payload and host load.
+
+## GitHub Actions cross-platform baseline
+
+Run [50918207092](https://github.com/chiki-labs/coverage-benchmark/actions/runs/50918207092) completed successfully on all 12 OS and Python combinations. Each artifact records SDK commit 6790a99d5bc18fd86fb7388af1134d4bfa7fe01c and 10,200 warm-up and measured rows. The table reports median maximum heartbeat gaps in milliseconds for the 20 MiB mock-transport case, with 30 measured trials per cell. Each pair is SDK / pre-encoded control.
+
+| Runner | Python | asyncio SDK / control (ms) | Trio SDK / control (ms) |
+| --- | --- | ---: | ---: |
+| macos | 3.11.9 | 56.92 / 1.73 | 56.46 / 1.77 |
+| macos | 3.12.10 | 51.83 / 1.73 | 54.23 / 1.74 |
+| macos | 3.13.17 | 52.27 / 1.71 | 51.15 / 1.73 |
+| macos | 3.14.11 | 49.94 / 1.75 | 47.93 / 1.78 |
+| ubuntu | 3.11.18 | 64.28 / 1.33 | 64.47 / 1.39 |
+| ubuntu | 3.12.16 | 82.59 / 1.36 | 82.28 / 1.53 |
+| ubuntu | 3.13.18 | 95.27 / 1.38 | 95.44 / 1.49 |
+| ubuntu | 3.14.11 | 63.02 / 1.37 | 40.02 / 1.49 |
+| windows | 3.11.9 | 75.24 / 0.18 | 75.50 / 14.52 |
+| windows | 3.12.10 | 75.53 / 0.20 | 75.57 / 14.58 |
+| windows | 3.13.17 | 82.84 / 14.75 | 81.64 / 14.52 |
+| windows | 3.14.11 | 88.46 / 14.53 | 87.85 / 14.50 |
+
+All 12 combinations reproduced the deterministic scheduling order on both asyncio and Trio. In every combination, the SDK median heartbeat gap exceeded its corresponding pre-encoded control. These are separate hosted machines, so compare each SDK result with its own control. Windows timer granularity contributes to variation in small control values. The baseline establishes behavior across three operating systems and four CPython minor versions, while individual timings depend on runner hardware and load.
+
+The artifacts preserve the original full-run phase probe, which also captured JSON encoding of the mock receipt. Its per-phase JSON duration fields should not be used for the request-encoding breakdown. The independent scheduling checks, primary heartbeat timings, and loopback measurements do not use that probe. The corrected local phase results remain in the existing results.json. All 12 original artifacts are preserved as verified ZIP archives under baseline-archives/run-50918207092/. The manifest records SHA-256 hashes for every archived file and archive.
 
 ## User impact and severity
 

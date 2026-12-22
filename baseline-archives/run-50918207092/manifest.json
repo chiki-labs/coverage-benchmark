@@ -1,0 +1,98 @@
+{
+  "benchmark-macos-latest-py3.11.zip": {
+    "archive_sha256": "ed5d08c8931f54526cac7b66f6e09b885ab648422272efb20c13d9f435903014",
+    "files": {
+      "measurements.ndjson": "3017cf5b24225bd3ae0ff4f10c40ab9bdba4461020fb7a8f3265a4c16eb246d5",
+      "results.csv": "c1d80afdd2a9df2a8ecdcdd8fc3a7da88e9bee752e2d11bcad5e3e0652d98729",
+      "results.json": "1ca57aed7915cfb7d0c1b7c6a50e4720f28a0bd2e2c55bc2e9f86e83d794b70a"
+    }
+  },
+  "benchmark-macos-latest-py3.12.zip": {
+    "archive_sha256": "ff3565e62fc05365a3784bea01263157d9b1cdcae0d65403b84ba2ee853a7125",
+    "files": {
+      "measurements.ndjson": "3c1465b27c6f54ba8dae1b4787aa7b4be66ee0ca1f448bf815a52a154086e432",
+      "results.csv": "e7e026f618ddfdd7b68e88e954a2fa35d10995bbd848055adc0c91c98940ca9e",
+      "results.json": "2ae0de74d2c7fed7d2ceabb66fd8324d47ad07291e32de5a6557f8e5a4b53b36"
+    }
+  },
+  "benchmark-macos-latest-py3.13.zip": {
+    "archive_sha256": "2319fb1a6245a816edf01cf95c710bfbfa6fd18df89f063628e8043f2524cd78",
+    "files": {
+      "measurements.ndjson": "00c797c6fd47f30c7f03b8a496a94abe118ab6609afc8a09fa6c6e76054e62a0",
+      "results.csv": "c8b661936579f4d4ac913a50b68aa40bd3d24b124a2c85a140354b4cadd2e21d",
+      "results.json": "9bf83e0e381c3b3e9c3ce68ef946c16ce0fefcd0c190dddfbd4ba7aa9c364173"
+    }
+  },
+  "benchmark-macos-latest-py3.14.zip": {
+    "archive_sha256": "fdca83b542426094df9faa878cbd1f2d8c6ff4893066974560939a56fea14790",
+    "files": {
+      "measurements.ndjson": "d6a26dc3b3270a76b4a6539b929473d4fac1502de1c9a3d46b8286cfe1f547af",
+      "results.csv": "b6ae21cc0425a1e1eb2db412fdd528e32d5e6c2cebe40b368d97e6b57e923b31",
+      "results.json": "4803dc613a574a33adb3f1c69f57e86c9c7d792f93a682e373adfc1bc2af8657"
+    }
+  },
+  "benchmark-ubuntu-latest-py3.11.zip": {
+    "archive_sha256": "d23aec5648cedce07469da7292d578292a6a48c2f6688f5a5960c40bd94b8355",
+    "files": {
+      "measurements.ndjson": "24f09018752537a810bc46fe1be3cd2e88a831fcf9115871f2fc6a7fd5f3b0dd",
+      "results.csv": "a0a8806aff077f872c77099e67d112128f4054047260061abc213d3b03896f4b",
+      "results.json": "398adeb591f6795eac82f674d5e5a36c72152f27ce9b4b2577696e9c5db34f19"
+    }
+  },
+  "benchmark-ubuntu-latest-py3.12.zip": {
+    "archive_sha256": "7f900f2e9746295dbf74fc6618691ff22db599e64f6a532564614cba8bf43d00",
+    "files": {
+      "measurements.ndjson": "95b473f28816096bb3af5689eb7273713a6b40c55bb387b16b370ac34117a343",
+      "results.csv": "7c48a6ea7e1d397006087781b4fd13a7485d755d86bd02f33dde0172c4b52001",
+      "results.json": "ad0e050a418e964ed468a072a34594bbb6cb863bf427127ee26263cf69c8da2f"
+    }
+  },
+  "benchmark-ubuntu-latest-py3.13.zip": {
+    "archive_sha256": "f348e8627662dc0349db561df3cddf26d954e1a9dd26d23eba7fb01a402406ea",
+    "files": {
+      "measurements.ndjson": "6ef98754b6caeb6c075262712832708081caf6568a0b367fb91fd7859c3efb5f",
+      "results.csv": "09f366f31c20c9a850cd097f2f0cb57ff0d9e30619ffa9118d5a09d30aed0972",
+      "results.json": "2d1e3d9085d085e01c1d7cedef9c4996c986c5026ad3d8196af28e25e414fd24"
+    }
+  },
+  "benchmark-ubuntu-latest-py3.14.zip": {
+    "archive_sha256": "65107c0e37ebb04b4d9ee88e7bc8ee3c82211e5c4b8381ffc76d18443c16566f",
+    "files": {
+      "measurements.ndjson": "c6fc69a197be3a6383d1f39b4e89d8c6b37b8b2794b937f1ef38554e31519a59",
+      "results.csv": "92b8b18e2bbaaaa30e8be6ee1ddc5ee01105ae52483727ba26bfde0531c58f35",
+      "results.json": "362c582e8d98c2161ee3a86a1ef710f6132c1cb65bd95e62aeb0c506f403c13a"
+    }
+  },
+  "benchmark-windows-latest-py3.11.zip": {
+    "archive_sha256": "790e6fabeb1564985ce7c9b9055149a2f7520b7d8a2acc4a409c9fad0d806423",
+    "files": {
+      "measurements.ndjson": "a2570d2217b23f421d536c4fe15d306abca0686b631564a41e193843e78c12d9",
+      "results.csv": "7da68246a3b9743972e994f56768ecccc1f147ff8799d798d418b9baebeab234",
+      "results.json": "a7af7710b0aaa5d38255f6848bd8e5234a0f9b62fe31dcb2d53965be901ae722"
+    }
+  },
+  "benchmark-windows-latest-py3.12.zip": {
+    "archive_sha256": "2739afd212f8de3bb7b2e002befd4c0744d79bdd5771594f84881101a06ab1a7",
+    "files": {
+      "measurements.ndjson": "9b25163c0c7d50c8dd294987f9788666a214aa3406a355a382cf786a2fe82ec5",
+      "results.csv": "00985fe38849b8725744963e25ea6d4e38d9aa92e2c12efca264dc3ae17b6765",
+      "results.json": "7febc0eb23893958442fd381942fda2d84a843cde3e1ec1b0da51afb56885c8d"
+    }
+  },
+  "benchmark-windows-latest-py3.13.zip": {
+    "archive_sha256": "70beb0fbd89c3e49e41cc95ac78d800a5db2723d02ae0f6d323720bafc05655c",
+    "files": {
+      "measurements.ndjson": "69627a35d7638a15c30373c8e8b39201eb80829b1df154f1b1712536549a6464",
+      "results.csv": "d2f2f34ec68021144d8e893c03c81f4cde285fc05de6f7c86ca768f89b4d9c6c",
+      "results.json": "0ade8cb1dd40dba8677ab246eb802d4e01c4e39c087894d1ecefd46d0dd31d0d"
+    }
+  },
+  "benchmark-windows-latest-py3.14.zip": {
+    "archive_sha256": "1734bc2752cd323375160a36bad73d9ad6295f9e61e30661436b4e7ca10a1729",
+    "files": {
+      "measurements.ndjson": "043bfe424b08051f112f2a574b844392f3f8bb0cdba3589f9af829c2bba8d890",
+      "results.csv": "4522a880d62bb36189384c3d63c3e1109df4d61a195b8a8d93ac915004ffcfbb",
+      "results.json": "3da43d8944297f6466987b16b3f2fe534cf0875ecbc0d4c474d2cc0d29a087e5"
+    }
+  }
+}
